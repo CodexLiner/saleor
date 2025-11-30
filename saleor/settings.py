@@ -503,7 +503,20 @@ TEST_RUNNER = "saleor.tests.runner.PytestTestRunner"
 
 PLAYGROUND_ENABLED = get_bool_from_env("PLAYGROUND_ENABLED", True)
 
-ALLOWED_HOSTS = get_list(os.environ.get("ALLOWED_HOSTS", "localhost,127.0.0.1"))
+# Build ALLOWED_HOSTS from environment variable with defaults
+_allowed_hosts_env = os.environ.get("ALLOWED_HOSTS", "localhost,127.0.0.1")
+ALLOWED_HOSTS = get_list(_allowed_hosts_env)
+
+# Auto-add Render service domain if running on Render
+if "RENDER" in os.environ:
+    render_external_url = os.environ.get("RENDER_EXTERNAL_URL", "")
+    if render_external_url:
+        # Extract hostname from URL (e.g., https://saleor-lvc5.onrender.com)
+        parsed_url = urlparse(render_external_url)
+        render_host = parsed_url.netloc or parsed_url.path
+        if render_host and render_host not in ALLOWED_HOSTS:
+            ALLOWED_HOSTS.append(render_host)
+
 ALLOWED_GRAPHQL_ORIGINS: list[str] = get_list(
     os.environ.get("ALLOWED_GRAPHQL_ORIGINS", "*")
 )
