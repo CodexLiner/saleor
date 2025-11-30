@@ -31,6 +31,8 @@ env.bak/
 venv.bak/
 Pipfile
 !.env.example
+!.env.render
+!.env.staging
 
 # Exported results file
 django-queries-results.html
