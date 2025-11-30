@@ -57,14 +57,4 @@ RUN SECRET_KEY=dummy STATIC_URL=${STATIC_URL} python3 manage.py collectstatic --
 EXPOSE 8000
 ENV PYTHONUNBUFFERED=1
 
-CMD ["uvicorn", "saleor.asgi:application", 
-     "--host=0.0.0.0", 
-     "--port=8000", 
-     "--workers=2", 
-     "--lifespan=off", 
-     "--ws=none", 
-     "--no-server-header", 
-     "--no-access-log", 
-     "--timeout-keep-alive=35", 
-     "--timeout-graceful-shutdown=30", 
-     "--limit-max-requests=10000"]
+CMD ["uvicorn", "saleor.asgi:application", "--host=0.0.0.0", "--port=8000", "--workers=2", "--lifespan=off", "--ws=none", "--no-server-header", "--no-access-log", "--timeout-keep-alive=35", "--timeout-graceful-shutdown=30", "--limit-max-requests=10000"]
