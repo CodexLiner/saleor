@@ -363,6 +363,9 @@ class User(ModelObjectType[models.User]):
         required=True,
         description="Determines if user has confirmed email.",
     )
+    phone_number = graphene.String(
+        description="The phone number of the user. Returned only to the user themself or staff with proper permissions."
+    )
     addresses = NonNullList(
         Address, description="List of all user's addresses.", required=True
     )
@@ -651,6 +654,21 @@ class User(ModelObjectType[models.User]):
     @staticmethod
     def resolve_note(root: models.User, _info: ResolveInfo):
         return root.note
+
+    @staticmethod
+    def resolve_phone_number(root: models.User, info: ResolveInfo):
+        """Return user's phone number only to the owner or staff with permissions."""
+        requestor = get_user_or_app_from_context(info.context)
+        # Allow owner or staff with manage permissions
+        if not requestor:
+            return None
+        if isinstance(requestor, models.User) and requestor.id == root.id:
+            return root.phone_number
+        if requestor.has_perm(AccountPermissions.MANAGE_USERS) or requestor.has_perm(
+            AccountPermissions.MANAGE_STAFF
+        ):
+            return root.phone_number
+        return None
 
     @staticmethod
     def resolve_events(root: models.User, info: ResolveInfo):

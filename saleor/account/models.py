@@ -324,6 +324,20 @@ class User(
     def get_short_name(self):
         return self.email
 
+    @property
+    def phone(self):
+        """Backward-compatible alias for `phone_number`.
+
+        Use `user.phone` in code or templates when a short attribute
+        name is preferred. This does not create a new DB column;
+        it simply forwards to the existing `phone_number` field.
+        """
+        return self.phone_number
+
+    @phone.setter
+    def phone(self, value):
+        self.phone_number = value
+
     def has_perm(self, perm: BasePermissionEnum | str, obj=None) -> bool:
         # This method is overridden to accept perm as BasePermissionEnum
         perm = perm.value if isinstance(perm, BasePermissionEnum) else perm
