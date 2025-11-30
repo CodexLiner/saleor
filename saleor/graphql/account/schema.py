@@ -43,6 +43,8 @@ from .mutations.account import (
 from .mutations.authentication import (
     CreateToken,
     DeactivateAllUserTokens,
+        RequestOTP,
+        VerifyOTP,
     ExternalAuthenticationUrl,
     ExternalLogout,
     ExternalObtainAccessTokens,
@@ -283,6 +285,8 @@ class AccountMutations(graphene.ObjectType):
     token_refresh = RefreshToken.Field()
     token_verify = VerifyToken.Field()
     tokens_deactivate_all = DeactivateAllUserTokens.Field()
+    request_otp = RequestOTP.Field()
+    verify_otp = VerifyOTP.Field()
 
     external_authentication_url = ExternalAuthenticationUrl.Field()
     external_obtain_access_tokens = ExternalObtainAccessTokens.Field()

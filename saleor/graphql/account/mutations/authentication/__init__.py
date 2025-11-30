@@ -10,6 +10,8 @@ from .refresh_token import RefreshToken
 from .request_password_reset import RequestPasswordReset
 from .set_password import SetPassword
 from .verify_token import VerifyToken
+from .request_otp import RequestOTP
+from .verify_otp import VerifyOTP
 
 __all__ = [
     "CreateToken",
@@ -24,4 +26,6 @@ __all__ = [
     "RequestPasswordReset",
     "SetPassword",
     "VerifyToken",
+    "RequestOTP",
+    "VerifyOTP",
 ]
