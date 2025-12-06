@@ -20,8 +20,8 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build Image
-        run: docker build -t ghcr.io/codexliner/saleor:${{ github.ref_name }} .
+      - name: Build Backend Image
+        run: docker build -f saleor/Dockerfile -t ghcr.io/codexliner/saleor:${{ github.ref_name }} saleor/
 
       - name: Tag Latest
         run: docker tag ghcr.io/codexliner/saleor:${{ github.ref_name }} ghcr.io/codexliner/saleor:latest
