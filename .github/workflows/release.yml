@@ -21,16 +21,16 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build Image
-        run: docker build -t ghcr.io/codexliner/saleor:${{ github.ref_name }} .
+        run: docker build -t ghcr.io/${{ github.repository_owner }}/saleor:${{ github.ref_name }} .
 
       - name: Tag Latest
-        run: docker tag ghcr.io/codexliner/saleor:${{ github.ref_name }} ghcr.io/codexliner/saleor:latest
+        run: docker tag ghcr.io/${{ github.repository_owner }}/saleor:${{ github.ref_name }} ghcr.io/${{ github.repository_owner }}/saleor:latest
 
       - name: Push Version Tag
-        run: docker push ghcr.io/codexliner/saleor:${{ github.ref_name }}
+        run: docker push ghcr.io/${{ github.repository_owner }}/saleor:${{ github.ref_name }}
 
       - name: Push Latest Tag
-        run: docker push ghcr.io/codexliner/saleor:latest
+        run: docker push ghcr.io/${{ github.repository_owner }}/saleor:latest
 
       - name: Create Release
         uses: softprops/action-gh-release@v2
