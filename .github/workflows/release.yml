@@ -1,8 +1,18 @@
+name: Release Backend
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
 jobs:
   release-backend:
     runs-on: ubuntu-latest
-    permissions: write-all
-
+    permissions:
+        contents: read
+        packages: write
+        attestations: write
+        id-token: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -14,12 +24,22 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build and Push Image
-        run: |
-          OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+      - name: Build Image
+        run: docker build -t ghcr.io/${{ github.repository_owner }}/saleor:${{ github.ref_name }} .
 
-          docker build -t ghcr.io/$OWNER/saleor:${{ github.ref_name }} .
-          docker tag ghcr.io/$OWNER/saleor:${{ github.ref_name }} ghcr.io/$OWNER/saleor:latest
+      - name: Tag Latest
+        run: docker tag ghcr.io/${{ github.repository_owner }}/saleor:${{ github.ref_name }} ghcr.io/${{ github.repository_owner }}/saleor:latest
 
-          docker push ghcr.io/$OWNER/saleor:${{ github.ref_name }}
-          docker push ghcr.io/$OWNER/saleor:latest
+      - name: Push Version Tag
+        run: docker push ghcr.io/${{ github.repository_owner }}/saleor:${{ github.ref_name }}
+
+      - name: Push Latest Tag
+        run: docker push ghcr.io/${{ github.repository_owner }}/saleor:latest
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: Backend ${{ github.ref_name }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
