@@ -20,17 +20,15 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build Image
-        run: docker build -t ghcr.io/${{ github.repository_owner }}/saleor:${{ github.ref_name }} .
-
-      - name: Tag Latest
-        run: docker tag ghcr.io/${{ github.repository_owner }}/saleor:${{ github.ref_name }} ghcr.io/${{ github.repository_owner }}/saleor:latest
-
-      - name: Push Version Tag
-        run: docker push ghcr.io/${{ github.repository_owner }}/saleor:${{ github.ref_name }}
-
-      - name: Push Latest Tag
-        run: docker push ghcr.io/${{ github.repository_owner }}/saleor:latest
+      - name: Build and Push Image
+        run: |
+          OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          
+          docker build -t ghcr.io/$OWNER/saleor:${{ github.ref_name }} .
+          docker tag ghcr.io/$OWNER/saleor:${{ github.ref_name }} ghcr.io/$OWNER/saleor:latest
+          
+          docker push ghcr.io/$OWNER/saleor:${{ github.ref_name }}
+          docker push ghcr.io/$OWNER/saleor:latest
 
       - name: Create Release
         uses: softprops/action-gh-release@v2
