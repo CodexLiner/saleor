@@ -1,0 +1,41 @@
+name: Release Backend
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+jobs:
+  release-backend:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build Image
+        run: docker build -t ghcr.io/codexliner/saleor:${{ github.ref_name }} .
+
+      - name: Tag Latest
+        run: docker tag ghcr.io/codexliner/saleor:${{ github.ref_name }} ghcr.io/codexliner/saleor:latest
+
+      - name: Push Version Tag
+        run: docker push ghcr.io/codexliner/saleor:${{ github.ref_name }}
+
+      - name: Push Latest Tag
+        run: docker push ghcr.io/codexliner/saleor:latest
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: Backend ${{ github.ref_name }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
