@@ -25,12 +25,19 @@ RESET_KEYWORDS = {
 
 def route_message(phone, text):
     normalized = text.strip().lower()
-
     session = get_session(phone)
 
     if normalized in RESET_KEYWORDS and session:
         session = {"state": "NEW"}
         set_session(phone, session)
+
+        handler = STATE_HANDLERS["NEW"]
+        next_state = handler(phone, text, session)
+
+        if next_state:
+            session["state"] = next_state
+            set_session(phone, session)
+        return
 
     if not session:
         session = {"state": "NEW"}
@@ -41,5 +48,3 @@ def route_message(phone, text):
     if next_state:
         session["state"] = next_state
         set_session(phone, session)
-
-
