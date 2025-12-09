@@ -4,6 +4,8 @@ from django.contrib.staticfiles.views import serve
 from django.urls import re_path
 from django.views.decorators.csrf import csrf_exempt
 
+from saleor.whatsapp.api.webhook import WhatsAppWebhookView
+
 from .core.views import jwks
 from .graphql.api import backend, schema
 from .graphql.views import GraphQLView
@@ -51,6 +53,8 @@ urlpatterns = [
         name="thumbnail",
     ),
     re_path(r"^\.well-known/jwks.json$", jwks, name="jwks"),
+    re_path(r"^whatsapp/webhook/$", WhatsAppWebhookView.as_view(), name="whatsapp-webhook"),
+
 ]
 
 if settings.DEBUG:

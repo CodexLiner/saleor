@@ -194,7 +194,6 @@ class User(
     search_document = models.TextField(blank=True, default="")
     uuid = models.UUIDField(default=uuid4, unique=True)
 
-    # Mobile OTP authentication fields
     phone_number = PossiblePhoneNumberField(blank=True, default="", db_index=True)
     otp_code = models.CharField(max_length=6, blank=True, default="")
     otp_created_at = models.DateTimeField(null=True, blank=True)
