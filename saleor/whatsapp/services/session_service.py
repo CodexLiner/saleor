@@ -2,7 +2,7 @@ from datetime import timedelta
 
 from django.core.cache import cache
 
-SESSION_TTL = 60 * 60  # 60 minutes
+SESSION_TTL = 60 # seconds
 
 
 def get_session(phone):
