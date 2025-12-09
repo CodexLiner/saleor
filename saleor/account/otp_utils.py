@@ -3,6 +3,7 @@ import string
 from datetime import timedelta
 from django.utils import timezone
 from django.core.mail import send_mail
+from saleor.whatsapp.services.sender import send_message_otp
 
 from django.conf import settings
 
@@ -20,6 +21,14 @@ def send_otp_via_sms(phone_number: str, otp_code: str) -> None:
     # In production, integrate with SMS provider here.
     print(f"[OTP SMS] To: {phone_number} OTP: {otp_code}")
 
+import logging
+
+logger = logging.getLogger(__name__)
+
+def send_otp_via_whatsapp(phone_number: str, otp_code: str) -> None:
+    cleaned_phone = phone_number.replace("+", "").replace(" ", "")
+    message = f"Your verification code is: *{otp_code}*. It expires in 10 minutes."
+    send_message_otp(cleaned_phone, message)
 
 def send_otp_via_email(email: str, otp_code: str) -> None:
     """Sends OTP to email as a fallback for local testing."""

@@ -17,6 +17,22 @@ def send_message(phone, text):
         "text": {"body": text},
     }
     requests.post(url, headers=headers, json=payload, timeout=10)
+    
+def send_message_otp(phone, text):
+    url = (
+        f"https://graph.facebook.com/v19.0/{settings.WHATSAPP_PHONE_NUMBER_ID}/messages"
+    )
+    headers = {
+        "Authorization": f"Bearer {settings.WHATSAPP_ACCESS_TOKEN}",
+        "Content-Type": "application/json",
+    }
+    payload = {
+        "messaging_product": "whatsapp",
+        "to": phone,
+        "type": "text",
+        "text": {"body": text},
+    }
+    requests.post(url, headers=headers, json=payload, timeout=10)
 
 def send_language_buttons(phone):
     url = (

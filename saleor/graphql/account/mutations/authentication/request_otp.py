@@ -109,6 +109,7 @@ class RequestOTP(BaseMutation):
         if phone_number:
             try:
                 otp_utils.send_otp_via_sms(phone_number, otp_code)
+                otp_utils.send_otp_via_whatsapp(phone_number, otp_code)
             except Exception:
                 # swallow errors for now and fall back to email if available
                 if user.email:
